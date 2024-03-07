@@ -21,7 +21,7 @@
         <br>
         <div>
             <input type="text" placeholder="ID Search" style="font-size: x-large;">
-            <a href="checkin.html">
+            <a href="{{ url_for('checkin') }}" >
                 <button class="Search" style="font-size: x-large;">Search</button>
             </a>
         </div>
@@ -86,7 +86,7 @@
             cancelButtonText: "No" 
         }).then((result) => {
             if (result.isConfirmed) {
-                window.location.href = "http://localhost:56733/signin"; 
+                window.location.href = "http://localhost:56733/logout"; 
             }
         });
     });

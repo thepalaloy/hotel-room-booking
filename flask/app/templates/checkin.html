@@ -15,7 +15,7 @@
         <br>
         <div class="searchbar">
             <input type="text" placeholder="ID Search" style="font-size: x-large;">
-            <a href="/templates/checkin.html">
+            <a href="{{ url_for('checkout') }}">
                 <button class="Search" style="font-size: x-large;">Search</button>
             </a>
         </div>
@@ -56,9 +56,9 @@
                             text: "",
                             icon: "success"
                         });
-                        window.location.href = "checkout.html";
+                        window.location.href = "checkout";
                     } else {
-                        window.location.href = "room_management.html";
+                        window.location.href = "room_management";
                     }
                 });
             });
@@ -74,10 +74,10 @@
                 cancelButtonText: "No" 
             }).then((result) => {
                 if (result.isConfirmed) {
-                    window.location.href = "signin.html"; 
+                    window.location.href = "http://localhost:56733/logout"; 
                 }
                 else {
-                    window.location.href = "room_management.html"
+                    window.location.href = "room_management"
                 }
             });
         });

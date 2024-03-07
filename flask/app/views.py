@@ -169,10 +169,11 @@ def facebook_auth():
 def signin():
     form = forms.SigninForm()
     if request.method == 'POST' and form.validate_on_submit():
+        
         # login code goes here
         email = request.form.get('email')
         password = request.form.get('password')
-        #remember = bool(request.form.get('remember'))
+        remember = bool(request.form.get('remember'))
 
         user = HotelUser.query.filter_by(email=email).first()
          
@@ -184,11 +185,20 @@ def signin():
             # if the user doesn't exist or password is wrong, reload the page
             return redirect(url_for('signin'))
         
+        login_user(user, remember=remember)
 
-        next_page = request.args.get('next')
-        if not next_page or url_parse(next_page).netloc != '':
-            next_page = url_for('/')
-        return redirect(next_page)
+        if user.get_role() == 'admin':
+            next_page = request.args.get('next')
+            if not next_page or url_parse(next_page).netloc != '':
+                next_page = url_for('room_manage')
+            return redirect(next_page)
+
+        elif user.get_role() == 'guest':
+            next_page = request.args.get('next')
+            if not next_page or url_parse(next_page).netloc != '':
+                next_page = url_for('index')
+            return redirect(next_page)
+        
 
     return render_template('signin.html', form=form)
 
@@ -268,6 +278,17 @@ def room_manage():
         valid_keys = ['room_number', 'room_type_id', 'is_available']
     return render_template('room_management.html')
 
+@app.route('/room_manage/checkin')
+@login_required
+def checkin():
+    return render_template("checkin.html")
+
+@app.route('/room_manage/checkout')
+@login_required
+def checkout():
+    return render_template("checkout.html")
+
+
 # ------------------------------------------- Admin------------------------------------------------
 # ------------------------------------------ Booking-----------------------------------------------
 
@@ -306,7 +327,7 @@ def booking():
 
 @app.route("/booking/available_rooms", methods=['GET','POST'])
 def handle_form1_filter():
-    print("ควย")
+    
     form_data = request.form
     check_in = form_data["check_in"]
     check_out = form_data["check_out"]
@@ -399,3 +420,4 @@ def cancel():
 
 
 # ------------------------------------------ Booking-----------------------------------------------
+
