@@ -232,6 +232,19 @@ def signup():
         app.logger.debug("validation done")
         if validated:
             app.logger.debug('validated dict: ' + str(validated_dict))
+            firstname = validated_dict['firstname']
+            lastname = validated_dict['lastname']
+            email = validated_dict['email']
+            phoneNo = validated_dict['phoneNo']
+            password = validated_dict['password']
+            citizenID = validated_dict['citizenID']
+            dob = validated_dict['dob']
+            sex = validated_dict['sex']
+            address = validated_dict['address']
+            city = validated_dict['city']
+            country = validated_dict['country']
+            postcode = validated_dict['postcode']
+
             role = 'guest'
 
             # if this returns a user, then the email already exists in database
@@ -248,7 +261,8 @@ def signup():
             # create a new user with the form data. Hash the password so
             # the plaintext version isn't saved.
             app.logger.debug("preparing to add")
-            new_user = HotelUser(**validated_dict, role=role)
+            new_user = HotelUser(firstname=firstname, lastname=lastname, email=email, phoneNo=phoneNo, password=generate_password_hash(
+                                    password, method='sha256'), citizenID=citizenID, dob=dob, sex=sex, address=address, city=city, country=country, postcode=postcode, role=role)
             # add the new user to the database
             db.session.add(new_user)
             db.session.commit()
