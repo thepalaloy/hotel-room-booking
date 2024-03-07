@@ -1,7 +1,7 @@
 from app import db
 from flask_login import UserMixin
 from sqlalchemy_serializer import SerializerMixin
-from sqlalchemy import func
+from sqlalchemy import func, or_
 
 
 
@@ -14,9 +14,11 @@ class Room(db.Model, SerializerMixin):
     check_out_date = db.Column(db.Date)
     is_available = db.Column(db.Boolean, default=True)
 
-    def __init__(self, room_number, room_type_id):
+    def __init__(self, room_number, room_type_id, check_in_date, check_out_date):
         self.room_number = room_number
         self.room_type_id = room_type_id
+        self.check_in_date = check_in_date
+        self.check_out_date = check_out_date
         
     @classmethod
     def get_rooms_status(cls):
@@ -38,8 +40,10 @@ class Room(db.Model, SerializerMixin):
             cls.room_type_id,
             func.count(cls.id).label('count')
         ).filter(
-            cls.check_in_date <= check_in_date,
-            cls.check_out_date >= check_out_date,
+            or_(
+                cls.check_in_date > check_out_date,
+                cls.check_out_date < check_in_date
+            )
         ).group_by(
             cls.room_type_id
         ).all()

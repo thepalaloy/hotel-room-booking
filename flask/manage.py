@@ -28,7 +28,8 @@ def seed_db():
     # seed rooms
     for i in range(1,4):
         for j in range(1,11):
-            db.session.add(Room(room_number=f"{i}{j:02d}", room_type_id=room_type_list[i-1].id))
+            db.session.add(Room(room_number=f"{i}{j:02d}", room_type_id=room_type_list[i-1].id, 
+                           check_in_date=datetime(2022, 6, 30), check_out_date=datetime(2022, 7, 3)))
     db.session.commit()
     
     
