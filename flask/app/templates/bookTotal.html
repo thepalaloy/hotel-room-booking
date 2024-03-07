@@ -1,0 +1,122 @@
+{% extends "base.html" %}
+
+{% block head %}
+<link rel="stylesheet" href="../static/css/bookTotal.css">
+{% endblock %}
+
+{% block content %}
+<body>
+    <div class="row">
+        <div class="column left">
+            <section class="container">
+                <header>Registration Form</header>
+                <form method="POST" class="form">  
+                    <div class="input-box">
+                        <label>First Name</label>
+                        <input type="text" name="firstname" placeholder="Enter first name" required />            
+                    </div>
+                    <div class="input-box">
+                        <label>Last Name</label>
+                        <input type="text" name="lastname" placeholder="Enter last name" required />              
+                    </div>
+                    <div class="input-box">
+                        <label>Email Address</label>
+                        <input type="text" name="email" placeholder="Enter email address" required />              
+                    </div>            
+                    <div class="input-box">
+                        <label>Phone Number</label>
+                        <input type="text" name="tel" placeholder="Enter phone number" required />              
+                    </div>
+                    <div class="input-box">
+                        <label>Password</label>
+                        <input type="password" name="password" placeholder="Enter password" required />              
+                    </div>
+                    <div class="input-box">
+                        <label>Confirm Password</label>
+                        <input type="password" name="cfpassword" placeholder="Enter Password" required />             
+                    </div>
+                    <div class="input-box">
+                        <label>Citizen ID</label>
+                        <input type="text" name="citizenid" placeholder="Enter citizen ID" required />            
+                    </div>
+                    <div class="input-box">
+                        <label>Birth Date</label>
+                        <input type="date" name="birthdate" placeholder="Enter birth date" required />           
+                    </div>
+                    <div class="gender-box">
+                        <h3>Gender</h3>
+                        <div class="gender-option">
+                            <div class="gender">
+                                <input type="radio" id="check-male" name="gender" />
+                                <label for="check-male">male</label>
+                            </div>
+                            <div class="gender">
+                                <input type="radio" id="check-female" name="gender" />
+                                <label for="check-female">Female</label>
+                            </div>
+                            <div class="gender">
+                                <input type="radio" id="check-other" name="gender" />
+                                <label for="check-other">prefer not to say</label>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="input-box address">
+                        <label>Address</label>          
+                        <div class="column">
+                            <input type="text" name="address" placeholder="Enter street address" required />
+                            <input type="text" name="city" placeholder="Enter your city" required />            
+                        </div>
+                        <div class="column">
+                            <input type="text" name="country" placeholder="Enter your country" required />
+                            <input type="text" name="postcode" placeholder="Enter postal code" required />
+                        </div>
+                    </div>
+                    <button type="submit">Submit</button>
+                </form>
+            </section>
+        </div>
+        <div class="column right">
+            <div class="booking-container">
+                <h1>Hotel Booking</h1>
+                <div class="booking-details">
+                    <div class="hotel-info">
+                        <h2>Hotel Information</h2>
+                        <p><strong>Type Room:</strong> Standard Room</p>
+                        <p><strong>Check-in:</strong> April 10, 2021</p>
+                        <p><strong>Check-out:</strong> April 15, 2021</p>
+                        <p><strong>Stay Duration:</strong> 5 nights</p>
+                    </div>
+                    <div class="payment-details">
+                        <h2>Payment Details</h2>
+                        <div class="total">
+                            <label for="amount">Total Amount:</label>
+                            <span id="amount">$500</span>
+                        </div>
+                        <div class="tax">
+                            <label for="tax">Tax (10%):</label>
+                            <span id="tax">$50</span>
+                        </div>
+                        <br>
+                        <div class="total-with-tax">
+                            <label for="total-with-tax">Total Amount with Tax:</label>
+                            <span id="total-with-tax">$550</span>
+                        </div>
+                        <br>
+                        <div class="payment-button">
+                            <button onclick="redirectToPayment()">Proceed to Payment</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function redirectToPayment() {
+            // Add your logic to redirect to the payment page here
+            alert('Redirecting to payment page...');
+            // window.location.href = 'payment-page-url'; // Uncomment this line to redirect
+        }
+    </script>
+</body>
+{% endblock %}

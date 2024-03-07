@@ -1,0 +1,2 @@
+Client ID= 197772510617-4rjpo8jtd2ve92bt5bocqvabpl795fs5.apps.googleusercontent.com
+Client secret= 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

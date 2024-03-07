@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hotel Indigo - Payment Page</title>
+<style>
+/* Overall Styling */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f2f2f2;
+    margin: 0;
+    padding: 0;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 50px auto;
+    display: flex;
+    justify-content: space-between;
+}
+
+.payment-form,
+.order-summary {
+    background-color: #fff;
+    border-radius: 8px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    padding: 20px;
+    flex: 1;
+    margin: 0 10px;
+}
+
+.payment-form {
+    margin-right: 0;
+}
+
+.order-summary {
+    margin-left: 0;
+}
+
+/* Form Styling */
+.input-box {
+    margin-bottom: 20px;
+}
+
+.input-box label {
+    display: block;
+    margin-bottom: 5px;
+    color: #333;
+    font-weight: bold;
+}
+
+.input-box input {
+    width: calc(100% - 22px); /* Adjust for border and padding */
+    height: 40px;
+    font-size: 1rem;
+    color: #333;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    padding: 10px;
+    box-sizing: border-box;
+}
+
+/* Payment Button Styling */
+.payment-button button {
+    width: 100%;
+    background-color: #4CAF50;
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.payment-button button:hover {
+    background-color: #45a049;
+}
+
+/* Order Summary Styling */
+.order-summary h2 {
+    text-align: center;
+    color: #333;
+    margin-bottom: 20px;
+}
+
+.item {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 10px;
+}
+
+.total {
+    font-weight: bold;
+}
+
+/* Responsive Styling */
+@media screen and (max-width: 768px) {
+    .container {
+        flex-direction: column;
+    }
+    
+    .payment-form,
+    .order-summary {
+        margin: 0 auto 20px;
+    }
+    
+    .payment-form,
+    .order-summary {
+        width: calc(100% - 40px);
+    }
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+    <div class="payment-form">
+        <h1>Payment Details</h1>
+        <div class="input-box">
+            <label for="card-number">Card Number</label>
+            <input type="text" id="card-number" name="card-number" placeholder="Enter card number">
+        </div>
+        <div class="input-box">
+            <label for="expiry-date">Expiry Date</label>
+            <input type="text" id="expiry-date" name="expiry-date" placeholder="MM/YY">
+        </div>
+        <div class="input-box">
+            <label for="cvv">CVV</label>
+            <input type="text" id="cvv" name="cvv" placeholder="Enter CVV">
+        </div>
+        <div class="input-box">
+            <label for="card-holder-name">Cardholder Name</label>
+            <input type="text" id="card-holder-name" name="card-holder-name" placeholder="Enter cardholder name">
+        </div>
+        <div class="payment-button">
+            <button>Pay Now</button>
+        </div>
+    </div>
+    <div class="order-summary">
+        <h2>Order Summary</h2>
+        <div class="item">
+            <span>Product Name</span>
+            <span>$100</span>
+        </div>
+        <div class="item">
+            <span>Shipping</span>
+            <span>$10</span>
+        </div>
+        <div class="total">
+            <span>Total</span>
+            <span>$110</span>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

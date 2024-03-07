@@ -1,0 +1,216 @@
+{% extends "base.html" %}
+{% block  head%}
+{% endblock  %}
+{% block content %}
+<!-- <h1>this is home page</h1> -->
+<body>
+    <link rel="stylesheet" href="../static/css/index.css">
+    <section class="home" id="home">
+        <div class="swiper home-slider">
+            <div class="swiper-wrapper">
+                <div class="swiper-slide slide" style="background:url(../static/img/439191.jpg)";>
+                    <div class="content">
+                        <h3>Welcome to our hotel</h3>
+                        <p>, where comfort meets convenience.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+ 
+
+    </section>
+
+    <!-- home section ends -->
+
+    <!-- Offer section starts -->
+
+    <section class="Offer" id="Offer">
+
+        <h1 class="heading">offer</h1>
+
+        <div class="box-container">
+
+            <div class="box">
+                <div class="image">
+                    <img src="../static/img/Standard-Room.jpg" alt="">
+                </div>
+                <div class="content">
+                    <h3>Standard Room</h3>
+                    <div class="price"><span>30% discount</span></div>
+                    <p>With our special summer promotion, you can enjoy exclusive benefits and savings for a limited time only!</p>
+                    <!-- <a href="{{ url_for('booking') }}" class="btn">book now</a> -->
+                </div>
+            </div>
+
+            <div class="box">
+                <div class="image">
+                    <img src="../static/img/Deluxe-Room.jpg" alt="">
+                </div>
+                <div class="content">
+                    <h3>Deluxe Room</h3>
+                    <div class="price"><span>30% discount</span></div>
+                    <p>With our special summer promotion, you can enjoy exclusive benefits and savings for a limited time only!</p>
+                    <!-- <a href="{{ url_for('booking') }}" class="btn">book now</a> -->
+                </div>
+            </div>
+
+  
+
+            <div class="box">
+                <div class="image">
+                    <img src="../static/img/Suite-Room.jpg" alt="">
+                </div>
+                <div class="content">
+                    <h3>Suite Room</h3>
+                    <div class="price"><span>30% discount</span></div>
+                    <p>With our special summer promotion, you can enjoy exclusive benefits and savings for a limited time only!</p>
+                    <!-- <a href="{{ url_for('booking') }}" class="btn">book now</a> -->
+                </div>
+            </div>
+
+
+
+        </div>
+
+    </section>
+
+    <!-- pckages section ends -->
+
+
+    <!-- gallery section starts -->
+
+    <section class="gallery" id="gallery">
+
+        <h1 class="heading">our gallery</h1>
+
+        <div class="box-container">
+
+            <div class="box">
+                <img src="../static/img/hh.jpg" alt="">
+            </div>
+
+            <div class="box">
+                <img src="../static/img/poc.jpg" alt="">
+            </div>
+
+            <div class="box">
+                <img src="../static/img/Deluxe-Room.jpg" alt="">
+            </div>
+
+            <div class="box">
+                <img src="../static/img/hotel-presidente-4s.jpg" alt="">
+            </div>
+
+            <div class="box">
+                <img src="../static/img/Standard-Room.jpg" alt="">
+            </div>
+
+            <div class="box">
+                <img src="../static/img/439191.jpg" alt="">
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- gallery section ends -->
+
+    
+
+
+    <!-- book section ends -->
+    <!-- map -->
+    <section class="map" id="map">
+        <div class="box-container">
+            <div>
+                <iframe class="map" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3175.977858566182!2d98.95570953690465!3d18.80281135249638!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x30da3a6986a44d33%3A0x26567f48ad5789ee!2z4Lig4Liy4LiE4Lin4Li04LiK4Liy4Lin4Li04LiX4Lii4Liy4LiB4Liy4Lij4LiE4Lit4Lih4Lie4Li04Lin4LmA4LiV4Lit4Lij4LmM!5e0!3m2!1sth!2sth!4v1709229679386!5m2!1sth!2sth" width="100%" height="450" style="border:0;"  allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            </div>
+        </div>
+    </section>
+
+<!-- map end -->
+    <!-- newsletter section starts -->
+
+    <section class="newsletter">
+
+        <div class="content">
+            <h3>sign up and get started</h3>
+            <p>Once you've signed up, start exploring our website or app to discover all the incredible experiences awaiting you at Denim Hotel.</p>
+            <form action="">
+                <input type="email" placeholder="Enter Your Email" class="email">
+                <input type="submit" value="sign up" class="btn">
+            </form> 
+            <p>already have an account? <a href="{{ url_for('signup') }}">sign in</a></p>
+        </div>
+
+    </section>
+
+    <!-- newsletter section ends -->
+
+
+    <!-- footer section starts -->
+
+    <section class="footer">
+
+        <div class="box-container">
+
+            <div class="box">
+                <h3>contact info</h3>
+                <a href="#"> <i class="fas fa-phone"></i> 0999999999</a>
+                <a href="#"><i class="fas fa-envelope"></i> mairu@gmail.com</a>
+                <a href="#"><i class="fas fa-map"></i> Thailand</a>
+            </div>
+        </div>
+
+    
+
+    </section>
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <!-- footer section ends -->
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <!-- custom js file link -->
+    <script src="../static/js/index.js"></script>
+</body>
+{% endblock %}
+

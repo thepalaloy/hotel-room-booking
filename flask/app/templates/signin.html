@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+
+<head>
+  <meta charset="UTF-8">
+  <title>Sign In</title>
+  <script nomodule src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.js"></script>
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&amp;display=swap">
+  <link rel="stylesheet" href="/static/css/sign_in.css">
+</head>
+
+<body>
+
+  
+  <div class="container">
+    <header>Sign In</header>
+    <form method="POST" class="form">
+      <div class="input-box">
+        {{ form.email }}
+        {% if form.email.errors %}
+        <ul class="errors">
+          {% for error in form.email.errors %}
+          <li>{{ error }}</li>
+          {% endfor %}
+        </ul>
+        {% endif %}
+      </div>
+
+      <div class="input-box">
+        {{ form.password }}
+        {% if form.password.errors %}
+        <ul class="errors">
+          {% for error in form.password.errors %}
+          <li>{{ error }}</li>
+          {% endfor %}
+        </ul>
+        {% endif %}
+      </div>
+
+      <input type="submit" value="Sign In">
+      <a href="{{ url_for('signup')}}"> <p style="margin-top: 15px; margin-bottom: 15px;"> Don't have an account? Register </p></a>
+    </form>
+    <button type="button" class="login-with-google-btn">
+      <a href="{{ url_for('google') }}" style="text-decoration: none; color: black;"> Sign in with Google </a>
+    </button>
+    
+  </div>
+
+
+  <!-- Login with Google -->
+
+
+</body>
+
+</html>

@@ -1,0 +1,93 @@
+
+/* Global Styles */
+* {
+    font-family: "Poppins";
+    margin-top: 0;
+}
+
+/* Body Styles */
+body {
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    user-select: none;
+    overflow-x: hidden;
+    justify-content: center;
+    align-items: center;
+    background: #3c465a;
+    height: 100vh;
+    margin: auto;
+}
+
+/* Navigation Styles */
+.nav {
+    padding: 0.5%;
+    width: 100%;
+    height: 5%;
+    background-color: #e1be55;
+}
+
+.pic {
+    display: flex;
+    cursor: pointer;
+}
+
+.btn {
+    border: none;
+    background-color: #ffffff;
+    float: right;
+    cursor: pointer;
+}
+
+.rightbtn {
+    margin: 2%;
+    float: right;
+}
+
+ul {
+    list-style-type: none;
+    padding: 0;
+}
+
+li {
+    display: inline;
+}
+
+.searchbar {
+    text-align: center;
+}
+
+/* Detail Box Styles */
+.detailbox {
+    outline: 1px solid #111;
+    margin: 2%;
+    background-color: #ffffff;
+    width: 85%;
+}
+
+.detailbox.textbox {
+    width: 100%;
+    left: 2%;
+}
+
+/* Check-In Button Styles */
+.checkinbtn {
+    outline: 0.5px solid #111;
+    background-color: #ffffff;
+}
+
+/* Responsive Design */
+@media only screen and (max-width: 768px) {
+    body {
+        overflow-x: auto;
+    }
+
+    .detailbox {
+        width: 95%;
+    }
+
+    .rightbtn {
+        float: none;
+        text-align: center;
+    }
+}

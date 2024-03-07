@@ -1,0 +1,206 @@
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f2f2f2;
+    margin: 0;
+    padding: 0;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+.row {
+    display: flex;
+    flex-wrap: wrap;
+}
+
+.column {
+    flex: 1 1 50%;
+    padding: 10px;
+}
+
+.left {
+    flex: 1 1 75%;
+}
+
+.right {
+    flex: 1 1 25%;
+}
+
+.container {
+    max-width: 700px;
+    width: 100%;
+    background: #fff;
+    padding: 25px;
+    border-radius: 8px;
+    box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
+}
+
+.container header {
+    font-size: 1.5rem;
+    color: #333;
+    font-weight: 500;
+    text-align: center;
+}
+
+.form {
+    margin-top: 30px;
+}
+
+.input-box {
+    width: 100%;
+    margin-top: 20px;
+}
+
+.input-box label {
+    color: #333;
+}
+
+.input-box input,
+.select-box select {
+    position: relative;
+    height: 50px;
+    width: 100%;
+    outline: none;
+    font-size: 1rem;
+    color: #707070;
+    margin-top: 8px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    padding: 0 15px;
+}
+
+.input-box input:focus {
+    box-shadow: 0 1px 0 rgba(0, 0, 0, 0.1);
+}
+
+.column {
+    display: flex;
+    flex-direction: column;
+}
+
+.gender-box {
+    margin-top: 20px;
+}
+
+.gender-box h3 {
+    color: #333;
+    font-size: 1rem;
+    font-weight: 400;
+    margin-bottom: 8px;
+}
+
+.gender-option,
+.gender {
+    display: flex;
+    align-items: center;
+    column-gap: 50px;
+    flex-wrap: wrap;
+}
+
+.gender {
+    column-gap: 5px;
+}
+
+.gender input,
+.gender label {
+    cursor: pointer;
+}
+
+.gender label {
+    color: #707070;
+}
+
+.address input,
+.select-box select {
+    margin-top: 15px;
+}
+
+.booking-container {
+    max-width: 800px;
+    width: 100%;
+    margin: 50px auto;
+    background-color: #fff;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+
+.booking-container h1 {
+    text-align: center;
+    color: #333;
+}
+
+.booking-details {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+}
+
+.hotel-info,
+.payment-details {
+    flex: 1 1 50%;
+    margin-bottom: 20px;
+}
+
+.hotel-info h2,
+.payment-details h2 {
+    color: #233148;
+}
+
+.hotel-info p,
+.payment-details p {
+    margin: 5px 0;
+}
+
+.total,
+.tax,
+.total-with-tax {
+    margin-top: 20px;
+}
+
+label {
+    font-weight: bold;
+}
+
+span#amount,
+span#tax,
+span#total-with-tax {
+    color: #233148;
+    font-size: 18px;
+}
+
+span#payment-method {
+    color: green;
+    font-weight: bold;
+}
+
+.payment-button button {
+    background-color: #233148;
+    color: #fff;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.payment-button button:hover {
+    background-color: #e1cc9f;
+}
+
+/* Responsive Styling */
+@media screen and (max-width: 768px) {
+    .column {
+        flex-basis: 100%;
+    }
+
+    .booking-details {
+        flex-direction: column;
+    }
+
+    .hotel-info,
+    .payment-details {
+        flex: 1 1 100%;
+    }
+}

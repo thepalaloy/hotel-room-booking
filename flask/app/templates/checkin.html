@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <title>Check In</title>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&amp;display=swap">
+        <link rel="stylesheet" href="/static/css/guestdetail.css">
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css">
+    </head>
+    <body>
+        <ul class="nav">
+            <img src="/static/img/Logo.jpg" width="45px" height="45px">
+            <button class="btn" id="logoutbtn" style="font-size: large;">Log Out</button>
+        </ul>
+        <br>
+        <div class="searchbar">
+            <input type="text" placeholder="ID Search" style="font-size: x-large;">
+            <a href="/templates/checkin.html">
+                <button class="Search" style="font-size: x-large;">Search</button>
+            </a>
+        </div>
+        <br>
+        <div class="detailbox">
+            <br>
+            <div class="textbox" style="font-size: larger;">
+                <h2>Guest Details</h2>
+                <div class="tab">
+                    <p>Name :</p>
+                    <p>Booking ID :</p>
+                    <p>Room Type :</p>
+                    <p>Room Number :</p>
+                </div>
+            </div>
+            <br>
+        </div>
+        <br>
+        <div class="rightbtn">
+            <button id="checkinButton" style="font-size: x-large;">CheckIn</button>
+        </div>
+        <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.js"></script>
+        <script>
+            document.getElementById('checkinButton').addEventListener('click', function() {
+                Swal.fire({
+                    title: "CheckIn?",
+                    text: "",
+                    icon: "warning",
+                    showCancelButton: true,
+                    confirmButtonColor: "#22a645",
+                    cancelButtonColor: "#d33",
+                    confirmButtonText: "Yes",
+                    cancelButtonText: "No"
+                }).then((result) => {
+                    if (result.isConfirmed) {
+                        Swal.fire({
+                            title: "CheckIn",
+                            text: "",
+                            icon: "success"
+                        });
+                        window.location.href = "checkout.html";
+                    } else {
+                        window.location.href = "room_management.html";
+                    }
+                });
+            });
+            document.getElementById('logoutbtn').addEventListener('click', function() {
+            Swal.fire({
+                title: "Log Out?", 
+                text: "",
+                icon: "warning",
+                showCancelButton: true, 
+                confirmButtonColor: "#22a645", 
+                cancelButtonColor: "#d33",
+                confirmButtonText: "Yes",
+                cancelButtonText: "No" 
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    window.location.href = "signin.html"; 
+                }
+                else {
+                    window.location.href = "room_management.html"
+                }
+            });
+        });
+        </script>
+    </body>
+</html>

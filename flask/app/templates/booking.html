@@ -1,0 +1,124 @@
+{% extends "base.html" %}
+
+{% block  head%}
+  <link rel="stylesheet" href="../static/css/booking.css">
+{% endblock  %}
+
+{% block content %}
+  <div class="booking-form">
+    <form id="roomFilter" method="POST">
+      <div class="col">
+        <div class="col-md-3">
+          <div class="form-group">
+            <span class="form-label">Check In</span>
+            <input class="form-control" type="date" name="check-in" required />
+          </div>
+        </div>
+        <div class="col-md-3">
+          <div class="form-group">
+            <span class="form-label">Check out</span>
+            <input class="form-control" type="date" name="check-out" required />
+          </div>
+        </div>
+        <div class="col-md-3">
+          <div class="form-group">
+            <span class="form-label">Guests</span>
+            <input class="form-control" type="text" name="numGuest" required />
+            <span class="select-arrow"></span>
+          </div>
+        </div>
+        <div class="col-md-3">
+          <div class="form-btn">
+            <button class="submit-btn" type="submit">Check availability</button>
+          </div>
+        </div>
+      </div>
+    </form>
+  </div>
+
+  <!-- Offer section starts -->
+
+  <div class="Offer">
+    <div class="col box-container" style="margin: auto;">
+      <a href="{{ url_for('buy_product') }}" class="btn">Confirm Booking</a>
+
+      <div class="box">
+        <div class="image">
+          <img src="../static/img/Standard-Room.jpg" alt="" />
+        </div>
+        <div class="content row">
+          <div class="col-6">
+            <h3 class="" id="room_type">Standard Room</h3>
+            <h5>Room Description</h5>
+          </div>
+          <div class="col-6">
+            <div class="price" id="default_price" style="text-decoration: line-through;">$150</div>
+            <h3 class="disprice" id="discount_price">$100.00</h3>
+
+            <div class="wrapper">
+              <span class="minus">-</span>
+              <span class="num">01</span>
+              <span class="plus">+</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="box">
+        <div class="image">
+          <img src="../static/img/Suite-Room.jpg" alt="" />
+        </div>
+        <div class="content row">
+          <div class="col-6">
+            <h3 class="" id="room_type">Deluxe Room</h3>
+            <h5>Room Description</h5>
+          </div>
+          <div class="col-6">
+            <div class="price" id="default_price" style="text-decoration: line-through;">$250</div>
+            <h3 class="disprice" id="discount_price">$200.00</h3>
+
+            <div class="wrapper">
+              <span class="minus">-</span>
+              <span class="num">01</span>
+              <span class="plus">+</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col box-container" style="margin: auto;"></div>
+
+      <div id="roomContainer"></div>
+    </div>
+  </div>
+
+  <script>
+    // wrapper
+    document.addEventListener('DOMContentLoaded', function () {
+      const wrappers = document.querySelectorAll('.wrapper')
+    
+      // Loop through each wrapper and attach event listeners
+      wrappers.forEach(function (wrapper) {
+        const minusButton = wrapper.querySelector('.minus')
+        const plusButton = wrapper.querySelector('.plus')
+        const numberSpan = wrapper.querySelector('.num')
+    
+        // Function to decrease the number
+        minusButton.addEventListener('click', function () {
+          let currentValue = parseInt(numberSpan.textContent, 10)
+          if (currentValue > 1) {
+            currentValue--
+            numberSpan.textContent = currentValue.toString().padStart(2, '0')
+          }
+        })
+    
+        // Function to increase the number
+        plusButton.addEventListener('click', function () {
+          let currentValue = parseInt(numberSpan.textContent, 10)
+          currentValue++
+          numberSpan.textContent = currentValue.toString().padStart(2, '0')
+        })
+      })
+    })
+  </script>
+{% endblock %}
