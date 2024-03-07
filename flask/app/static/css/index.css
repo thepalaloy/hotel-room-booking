@@ -71,6 +71,7 @@ section{
 .home{
     padding: 0;
 }
+
 .home .slide{
     min-height: 100vh;
     background-size:cover ;

@@ -32,7 +32,7 @@ app.config['STRIPE_SECRET_KEY'] = os.getenv("STRIPE_SECRET_KEY", None)
 
 app.config['FACEBOOK_CLIENT_ID'] = os.getenv("FACEBOOK_CLIENT_ID", None)
 app.config['FACEBOOK_CLIENT_SECRET'] = os.getenv("FACEBOOK_CLIENT_SECRET", None)
-app.config['FACEBOOK_DISCOVERY_URL'] = os.getenv("FACEBOOK_DISCOVERY_URL", None)
+
 
 if app.debug:
     app.wsgi_app = DebuggedApplication(app.wsgi_app, evalex=True)

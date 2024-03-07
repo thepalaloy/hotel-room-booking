@@ -289,18 +289,20 @@ def signin():
         #remember = bool(request.form.get('remember'))
 
         user = HotelUser.query.filter_by(email=email).first()
- 
+         
         # check if the user actually exists
         # take the user-supplied password, hash it, and compare it to the
         # hashed password in the database
         if not user or not check_password_hash(user.password, password):
             flash('Please check your login details and try again.')
             # if the user doesn't exist or password is wrong, reload the page
-            return redirect(url_for('signin_user'))
+            return redirect(url_for('signin'))
+        
 
-        if request.referrer:
-        # Redirect the user to the previous page
-            return redirect(request.referrer)
+        next_page = request.args.get('next')
+        if not next_page or url_parse(next_page).netloc != '':
+            next_page = url_for('/')
+        return redirect(next_page)
 
     return render_template('signin.html', form=form)
 
@@ -366,7 +368,7 @@ def logout():
     return redirect(url_for('signin'))
 
 @app.route('/room_manage', methods=['GET', 'POST'])
-# @login_required
+@login_required
 def room_manage():
     if request.method == 'POST':
         result = request.form.to_dict()
