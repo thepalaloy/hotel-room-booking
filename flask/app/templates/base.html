@@ -2,15 +2,15 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <link rel="stylesheet" type="text/css" href="../static/css/base.css">
     <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css" >
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Montserrat&display=swap" rel="stylesheet">
-    <title>Denim</title>
+    <title>Denim Hotel</title>
     <link rel="icon" type="image/x-icon" href="../static/img/Logo.jpg">
     {% block  head%}
     {% endblock  %}
@@ -18,15 +18,15 @@
 <body>
     <nav>
     <ul class="sidebar">
-      <li onclick=hideSidebar()><a href="#"><svg xmlns="http://www.w3.org/2000/svg" height="26" viewBox="0 96 960 960" width="26"><path d="m249 849-42-42 231-231-231-231 42-42 231 231 231-231 42 42-231 231 231 231-42 42-231-231-231 231Z"/></svg></a></li>
+      <!-- <li onclick=hideSidebar()><a href="#"><svg xmlns="http://www.w3.org/2000/svg" height="26" viewBox="0 96 960 960" width="26"><path d="m249 849-42-42 231-231-231-231 42-42 231 231 231-231 42 42-231 231 231 231-42 42-231-231-231 231Z"/></svg></a></li> -->
       <li><a href="{{ url_for('index')}}">Home</a></li>
       <li><a href="{{ url_for('booking') }}">Book now</a></li>
       {% if not current_user.is_authenticated %}
-      <li><a href="{{ url_for('signin') }}">Signin</a></li>
-      <li><a href="{{ url_for('signup') }}">Signup</a></li>
+      <li><a href="{{ url_for('signin') }}">Sign In</a></li>
+      <li><a href="{{ url_for('signup') }}">Sign Up</a></li>
       {% endif %}
       {% if current_user.is_authenticated %}
-      <li><a href="{{ url_for('logout') }}">Signout</a></li>
+      <li><a href="{{ url_for('logout') }}">Sign Out</a></li>
       {% endif %}
     </ul>
     <ul>
@@ -34,8 +34,8 @@
       <li class="hideOnMobile"><a href="{{ url_for('index') }}">Home</a></li>
       <li class="hideOnMobile"><a href="{{ url_for('booking') }}">Book now</a></li>
       {% if not current_user.is_authenticated %}
-      <li class="hideOnMobile"><a href="{{ url_for('signin') }}">Signin</a></li>
-      <li class="hideOnMobile"><a href="{{ url_for('signup') }}">Signup</a></li>
+      <li class="hideOnMobile"><a href="{{ url_for('signin') }}">Sign In</a></li>
+      <li class="hideOnMobile"><a href="{{ url_for('signup') }}">Sign Up</a></li>
       {% endif %}
       {% if current_user.is_authenticated %}
       <li class="hideOnMobile"><a href="{{ url_for('logout') }}">Logout</a></li>

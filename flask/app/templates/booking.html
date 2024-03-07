@@ -1,24 +1,25 @@
-{% extends "base.html" %}
+{% extends 'base.html' %}
 
-{% block  head%}
-  <link rel="stylesheet" href="../static/css/booking.css">
-{% endblock  %} 
+{% block head %}
+  <link rel="stylesheet" href="../static/css/booking.css" />
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+{% endblock %}
 
 {% block content %}
-<body class="swiper">
-<div class="booking-form">
-  <form id="roomFilter" method="POST">
-    <div class="col">
-      <div class="col-md-3">
-        <div class="form-group">
-          <span class="form-label">Check In</span>
-          <input class="form-control" type="date" name="check-in" required />
+  <div class="booking-form">
+    <form id="roomFilter" action="/form1_roomFilter" method="POST">
+      <div class="row" style="display: flex; justify-content: center;">
+        <div class="col-md-3">
+          <div class="form-group">
+            <span class="form-label">Check In</span>
+            <input class="form-control" type="date" name="check_in" required />
+          </div>
         </div>
-      </div>
-      <div class="col-md-3">
-        <div class="form-group">
-          <span class="form-label">Check out</span>
-          <input class="form-control" type="date" name="check-out" required />
+        <div class="col-md-3">
+          <div class="form-group">
+            <span class="form-label">Check out</span>
+            <input class="form-control" type="date" name="check_out" required />
+          </div>
         </div>
       </div>
       <div class="col-md-3">
@@ -37,11 +38,14 @@
   </form>
 </div>
 
-<!-- Offer section starts -->
+  <!-- Div to display response -->
+    <div id="response"></div>
 
-<div class="Offer">
-  <div class="col box-container" style="margin: auto;">
-    <a href="{{ url_for('buy_product') }}" class="btn">Confirm Booking</a>
+  <!-- Offer section starts -->
+
+  <div class="Offer">
+    <div class="col box-container" style="margin: auto;">
+      <a href="{{ url_for('bookTotal') }}" class="btn">Confirm Booking</a>
 
     <div class="box">
       <div class="image">
@@ -56,10 +60,11 @@
           <div class="price" id="default_price" style="text-decoration: line-through;">$150</div>
           <h3 class="disprice" id="discount_price">$100.00</h3>
 
-          <div class="wrapper">
-            <span class="minus">-</span>
-            <span class="num">01</span>
-            <span class="plus">+</span>
+            <div class="wrapper">
+              <span class="minus">-</span>
+              <span class="num">00</span>
+              <span class="plus">+</span>
+            </div>
           </div>
         </div>
       </div>
@@ -78,10 +83,11 @@
           <div class="price" id="default_price" style="text-decoration: line-through;">$250</div>
           <h3 class="disprice" id="discount_price">$200.00</h3>
 
-          <div class="wrapper">
-            <span class="minus">-</span>
-            <span class="num">01</span>
-            <span class="plus">+</span>
+            <div class="wrapper">
+              <span class="minus">-</span>
+              <span class="num">00</span>
+              <span class="plus">+</span>
+            </div>
           </div>
         </div>
       </div>
@@ -93,22 +99,30 @@
   </div>
 </div>
 
-<script>
-  // wrapper
-  document.addEventListener('DOMContentLoaded', function () {
-    const wrappers = document.querySelectorAll('.wrapper')
-  
-    // Loop through each wrapper and attach event listeners
-    wrappers.forEach(function (wrapper) {
-      const minusButton = wrapper.querySelector('.minus')
-      const plusButton = wrapper.querySelector('.plus')
-      const numberSpan = wrapper.querySelector('.num')
-  
-      // Function to decrease the number
-      minusButton.addEventListener('click', function () {
-        let currentValue = parseInt(numberSpan.textContent, 10)
-        if (currentValue > 1) {
-          currentValue--
+  <script>
+    // wrapper
+    document.addEventListener('DOMContentLoaded', function () {
+      const wrappers = document.querySelectorAll('.wrapper')
+    
+      // Loop through each wrapper and attach event listeners
+      wrappers.forEach(function (wrapper) {
+        const minusButton = wrapper.querySelector('.minus')
+        const plusButton = wrapper.querySelector('.plus')
+        const numberSpan = wrapper.querySelector('.num')
+    
+        // Function to decrease the number
+        minusButton.addEventListener('click', function () {
+          let currentValue = parseInt(numberSpan.textContent, 10)
+          if (currentValue > 0) {
+            currentValue--
+            numberSpan.textContent = currentValue.toString().padStart(2, '0')
+          }
+        })
+    
+        // Function to increase the number
+        plusButton.addEventListener('click', function () {
+          let currentValue = parseInt(numberSpan.textContent, 10)
+          currentValue++
           numberSpan.textContent = currentValue.toString().padStart(2, '0')
         }
       })
@@ -120,7 +134,28 @@
         numberSpan.textContent = currentValue.toString().padStart(2, '0')
       })
     })
-  })
-</script>
-</body>
+    
+
+    $('#roomFilter').submit(function(e) {
+      e.preventDefault(); // Prevent default form submission
+
+      // Serialize form data
+      var formData = $(this).serialize();
+
+      // Send AJAX request
+      $.ajax({
+          type: 'POST',
+          url: '/booking/available_rooms', // URL endpoint for form submission
+          data: formData,
+          success: function(response) {
+              // Display response in the response div
+              $('#response').html(JSON.stringify(response));
+          },
+          error: function(xhr, status, error) {
+              // Handle error
+              console.error(xhr.responseText);
+          }
+      });
+  });
+  </script>
 {% endblock %}

@@ -45,6 +45,8 @@ def db_connection():
         return '<h1>db is broken.</h1>' + str(e)
 
 
+# --------------------------------------- Authentication --------------------------------------------
+
 @app.route('/google/')
 def google():
 
@@ -160,123 +162,7 @@ def facebook_auth():
     login_user(user)
     return redirect("/")
 
-# ---------------------------------------------------------------------------------
 
-@app.route('/')
-def index():
-    return render_template("index.html")
-
-def calculate_total_price(formData_booking_AJAX, room_confirmed):
-    check_in_date = formData_booking_AJAX["check-in"]
-    check_out_date = formData_booking_AJAX["check-out"]
-    night_count = (check_out_date - check_in_date).days
-    
-    booking_details = {
-        "totalPrice" : 0.0,
-        "Dates" : check_in_date.toDateString()+" - "+ check_out_date.toDateString(),
-        "Reservation" : ["Standard, 2 room(s)", "Deluxe, 1 room(s)"],
-        "night" : night_count
-    }
-    
-    room_types_data = RoomType.get_all_room_types()
-    
-    for order in room_confirmed:
-        booking_details['totalPrice'] += room_types_data[order]["reduced_price"]*night_count
-        booking_details['Reservation'].append("{0}, {1} room(s)".format(order, room_confirmed[order]))
-    
-    return booking_details
-
-
-@app.route('/booking', methods=['GET','POST'])
-def booking():
-    formData_booking_AJAX = []
-    if request.method == 'POST':
-        if 'form1_filter_submit' in request.form:
-            result = request.form.to_dict()
-            app.logger.debug("/booking " + str(result))
-            validated = True
-            validated_dict = dict()
-            valid_keys = ["check-in", "check-out", "numGuest"]
-
-            # validate the input
-            for key in result:
-                app.logger.debug(f"{key}: {result[key]}")
-                
-                # screen of unrelated inputs
-                if key not in valid_keys:
-                    continue
-
-                value = result[key].strip()
-                if not value or value == 'undefined':
-                    validated = False
-                    break
-                validated_dict[key] = value
-            
-            if validated:
-                formData_booking_AJAX = validated_dict
-                return handle_form1_filter(request.form)
-            
-        elif 'form2_confirm_submit' in request.form:
-            result = request.form.to_dict()
-            app.logger.debug("/booking " + str(result))
-            validated = True
-            validated_dict = dict()
-            valid_keys = ["check-in", "check-out", "numGuest"]
-
-            # validate the input
-            for key in result:
-                app.logger.debug(f"{key}: {result[key]}")
-                
-                # screen of unrelated inputs
-                if key not in valid_keys:
-                    continue
-
-                value = result[key].strip()
-                if not value or value == 'undefined':
-                    validated = False
-                    break
-                validated_dict[key] = value
-            
-            if validated:
-                room_confirmed = request.form
-                room_confirmed = list(filter(lambda x: x>0, room_confirmed))
-                filtered_dict = {key: value for key, value in room_confirmed.items() if value > 0}
-                url_params = '&'.join([f"{key}={value}" for key, value in filtered_dict.items()] +
-                          [f"{key}={value}" for key, value in formData_booking_AJAX.items()])
-                return redirect(url_for('booking/total', params=url_params))
-
-    room_types_list = RoomType.get_all_room_types()
-    return render_template('booking.html', room_types_list=room_types_list)
-
-
-
-@app.route("/booking/available_rooms")
-def handle_form1_filter(form_data):
-    check_in = form_data["check-in"]
-    check_out = form_data["check-out"]
-    return jsonify([Room.available_rooms_by_dates(check_in, check_out)])
-
-
-@app.route('/booking/total')
-@login_required
-def bookTotal():
-    room_confirmed = {}
-    formData_booking_AJAX = {}
-    params = request.args
-    for key in params:
-        if key.startswith('key1'):
-            room_confirmed[key] = params[key]
-        elif key.startswith('key2'):
-            formData_booking_AJAX[key] = params[key]
-    
-    booking_details = calculate_total_price(formData_booking_AJAX, room_confirmed)
-    return render_template('bookTotal.html', booking_details=booking_details)
-
-
-def bookedRoomList(booking_id, room_id, quantity): 
-    new_booking = BookedRoomList(booking_id=booking_id, room_id=room_id, quantity=quantity)
-    db.session.add(new_booking)
-    db.session.commit()
 
 
 @app.route('/signin' , methods=('GET', 'POST'))
@@ -367,6 +253,9 @@ def logout():
     logout_user()
     return redirect(url_for('signin'))
 
+# --------------------------------------- Authentication ------------------------------------------
+# ------------------------------------------- Admin------------------------------------------------
+
 @app.route('/room_manage', methods=['GET', 'POST'])
 @login_required
 def room_manage():
@@ -378,6 +267,75 @@ def room_manage():
         validated_dict = dict()
         valid_keys = ['room_number', 'room_type_id', 'is_available']
     return render_template('room_management.html')
+
+# ------------------------------------------- Admin------------------------------------------------
+# ------------------------------------------ Booking-----------------------------------------------
+
+
+@app.route('/')
+def index():
+    return render_template("index.html")
+
+def calculate_total_price(formData_booking_AJAX, room_confirmed):
+    check_in_date = formData_booking_AJAX["check-in"]
+    check_out_date = formData_booking_AJAX["check-out"]
+    night_count = (check_out_date - check_in_date).days
+    
+    booking_details = {
+        "totalPrice" : 0.0,
+        "Dates" : check_in_date.toDateString()+" - "+ check_out_date.toDateString(),
+        "Reservation" : ["Standard, 2 room(s)", "Deluxe, 1 room(s)"],
+        "night" : night_count
+    }
+    
+    room_types_data = RoomType.get_all_room_types()
+    
+    for order in room_confirmed:
+        booking_details['totalPrice'] += room_types_data[order]["reduced_price"]*night_count
+        booking_details['Reservation'].append("{0}, {1} room(s)".format(order, room_confirmed[order]))
+    
+    return booking_details
+
+
+@app.route('/booking', methods=['GET','POST'])
+def booking():
+    room_types_list = RoomType.get_all_room_types()
+    return render_template('booking.html', room_types_list=room_types_list)
+
+
+
+@app.route("/booking/available_rooms", methods=['GET','POST'])
+def handle_form1_filter():
+    print("ควย")
+    form_data = request.form
+    check_in = form_data["check_in"]
+    check_out = form_data["check_out"]
+    a = Room.available_rooms_by_dates(check_in, check_out)
+    print("available rooms: ", a)
+    return jsonify(a)
+
+
+@app.route('/booking/total')
+@login_required
+def bookTotal():
+    # room_confirmed = {}
+    # formData_booking_AJAX = {}
+    # params = request.args
+    # for key in params:
+    #     if key.startswith('key1'):
+    #         room_confirmed[key] = params[key]
+    #     elif key.startswith('key2'):
+    #         formData_booking_AJAX[key] = params[key]
+    
+    # booking_details = calculate_total_price(formData_booking_AJAX, room_confirmed)
+    booking_details = []
+    return render_template('bookTotal.html', booking_details=booking_details)
+
+
+def newBooking(booking_id, room_id, quantity): 
+    new_booking = BookedRoomList(booking_id=booking_id, room_id=room_id, quantity=quantity)
+    db.session.add(new_booking)
+    db.session.commit()
 
 
 products = {
@@ -438,3 +396,6 @@ def success():
 @login_required
 def cancel():
     return render_template('cancel.html')
+
+
+# ------------------------------------------ Booking-----------------------------------------------

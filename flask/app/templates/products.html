@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html>
   <head>
-    <title>Stripe and Flask Demo</title>
+    <title>BookingList</title>
     <style>
       table {
         border: 1px solid black;
@@ -16,12 +16,12 @@
     </style>
   </head>
   <body>
-    <h1>Stripe and Flask Demo</h1>
+    <h1>Booking List</h1>
     <table>
       <tr>
         <th>Room Type</th>
         <th>Price</th>
-        <th>Order</th>
+        <th>Booking</th>
       </tr>
       {% for id in products %}
         <tr>
@@ -33,7 +33,7 @@
           </td>
           <td>
             <form method="POST" action="/order/{{ id }}">
-              <input type="submit" value="Order Now!" />
+              <input type="submit" value="Book Now!" />
             </form>
           </td>
         </tr>
