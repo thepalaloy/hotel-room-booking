@@ -1,151 +1,128 @@
 {% extends 'base.html' %}
 
 {% block head %}
-  <link rel="stylesheet" href="../static/css/booking.css" />
-  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<link rel="stylesheet" href="../static/css/booking.css" />
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
 {% endblock %}
 
 {% block content %}
-  <div class="booking-form">
-    <form id="roomFilter" action="/form1_roomFilter" method="POST">
-      <div class="row" style="display: flex; justify-content: center;">
-        <div class="col-md-3">
-          <div class="form-group">
-            <span class="form-label">Check In</span>
-            <input class="form-control" type="date" name="check_in" required />
-          </div>
-        </div>
-        <div class="col-md-3">
-          <div class="form-group">
-            <span class="form-label">Check out</span>
-            <input class="form-control" type="date" name="check_out" required />
-          </div>
-        </div>
-        <div class="col-md-3">
-          <div class="form-group">
-            <span class="form-label">Guests</span>
-            <input class="form-control" type="text" name="numGuest" required />
-            <span class="select-arrow"></span>
-          </div>
-        </div>
-        <div class="col-md-3">
-          <div class="form-btn">
-            <button class="submit-btn" type="submit">Check availability</button>
-          </div>
+<div class="container my-5">
+  <h2 class="text-center mb-4">Book Your Stay</h2>
+
+  <form id="roomFilter" action="javascript:void(0);">
+    <div class="row justify-content-center">
+      <div class="col-md-3">
+        <div class="form-group">
+          <label for="check_in">Check-In</label>
+          <input class="form-control" type="date" name="check_in" id="check_in" required />
         </div>
       </div>
-    </form>
-  </div>
-
-  <!-- Div to display response -->
-    <div id="response"></div>
-
-  <!-- Offer section starts -->
-
-  <div class="Offer">
-    <div class="col box-container" style="margin: auto;">
-      <a href="{{ url_for('bookTotal') }}" class="btn" style="text-decoration: none;">Confirm Booking</a>
-
-      <div class="box">
-        <div class="image">
-          <img src="../static/img/Standard-Room.jpg" alt="" />
-        </div>
-        <div class="content row">
-          <div class="col-6">
-            <h3 class="" id="room_type">Standard Room</h3>
-            <h5>Room Description</h5>
-          </div>
-          <div class="col-6">
-            <div class="price" id="default_price" style="text-decoration: line-through;">$150</div>
-            <h3 class="disprice" id="discount_price">$100.00</h3>
-
-            <div class="wrapper">
-              <span class="minus">-</span>
-              <span class="num">00</span>
-              <span class="plus">+</span>
-            </div>
-          </div>
+      <div class="col-md-3">
+        <div class="form-group">
+          <label for="check_out">Check-Out</label>
+          <input class="form-control" type="date" name="check_out" id="check_out" required />
         </div>
       </div>
-
-      <div class="box">
-        <div class="image">
-          <img src="../static/img/Suite-Room.jpg" alt="" />
-        </div>
-        <div class="content row">
-          <div class="col-6">
-            <h3 class="" id="room_type">Deluxe Room</h3>
-            <h5>Room Description</h5>
-          </div>
-          <div class="col-6">
-            <div class="price" id="default_price" style="text-decoration: line-through;">$250</div>
-            <h3 class="disprice" id="discount_price">$200.00</h3>
-
-            <div class="wrapper">
-              <span class="minus">-</span>
-              <span class="num">00</span>
-              <span class="plus">+</span>
-            </div>
-          </div>
+      <div class="col-md-3">
+        <div class="form-group">
+          <label for="numGuest">Room</label>
+          <input class="form-control" type="number" name="numGuest" id="numGuest" min="1" required />
         </div>
       </div>
-
-      <div class="col box-container" style="margin: auto;"></div>
-
-      <div id="roomContainer"></div>
+      <div class="col-md-3 d-flex align-items-end">
+        <button class="btn btn-primary w-100" type="submit">Check Availability</button>
+      </div>
     </div>
-  </div>
+  </form>
 
-  <script>
-    // wrapper
-    document.addEventListener('DOMContentLoaded', function () {
-      const wrappers = document.querySelectorAll('.wrapper')
-    
-      // Loop through each wrapper and attach event listeners
-      wrappers.forEach(function (wrapper) {
-        const minusButton = wrapper.querySelector('.minus')
-        const plusButton = wrapper.querySelector('.plus')
-        const numberSpan = wrapper.querySelector('.num')
-    
-        // Function to decrease the number
-        minusButton.addEventListener('click', function () {
-          let currentValue = parseInt(numberSpan.textContent, 10)
-          if (currentValue > 0) {
-            currentValue--
-            numberSpan.textContent = currentValue.toString().padStart(2, '0')
-          }
-        })
-    
-        // Function to increase the number
-        plusButton.addEventListener('click', function () {
-          let currentValue = parseInt(numberSpan.textContent, 10)
-          currentValue++
-          numberSpan.textContent = currentValue.toString().padStart(2, '0')
-        })
-      })
-    })
-    
+  <!-- Displaying response dynamically -->
+  <div id="response" class="mt-4"></div>
+</div>
 
-    $('#roomFilter').submit(function(e) {
+<!-- Hidden form for posting booking details -->
+<form id="selectRoomForm" method="POST" action="/booking/total" style="display: none;">
+  <input type="hidden" name="check_in" id="hiddenCheckIn" />
+  <input type="hidden" name="check_out" id="hiddenCheckOut" />
+  <input type="hidden" name="num_guest" id="hiddenNumGuest" />
+  <input type="hidden" name="total_price" id="hiddenTotalPrice" />
+  <input type="hidden" name="room_type_id" id="hiddenRoomTypeId" />  <!-- Added room_type_id -->
+</form>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    $('#roomFilter').submit(function (e) {
       e.preventDefault(); // Prevent default form submission
 
-      // Serialize form data
-      var formData = $(this).serialize();
+      var formData = $(this).serialize(); // Serialize form data
 
-      // Send AJAX request
       $.ajax({
-          type: 'POST',
-          url: '/booking/available_rooms', // URL endpoint for form submission
-          data: formData,
-          success: function(response) {
-              // Display response in the response div
-              $('#response').html(JSON.stringify(response));
-          },
-          error: function(xhr, status, error) {
-              // Handle error
-              console.error(xhr.responseText);
+        type: 'POST',
+        url: '/booking/available_rooms',
+        data: formData,
+        success: function (response) {
+          console.log(response);
+          $('#response').empty();
+
+          if (response.rooms.length > 0) {
+            let roomHtml = '';
+            response.rooms.forEach(room => {
+              roomHtml += `
+                <div class="col-md-4">
+                  <div class="card">
+                    <img src="../static/img/${room.image}" class="card-img-top" alt="${room.room_type}">
+                    <div class="card-body">
+                      <h5 class="card-title">${room.room_type}</h5>
+                      <p class="card-text">${room.description || 'No description available.'}</p>
+                      <p class="price text-decoration-line-through">$${room.price}</p>
+                      <h5 class="disprice">$${room.discounted_price}</h5>
+                      <div class="d-flex justify-content-between align-items-center">
+                        <button class="btn btn-success selectRoom" data-room-type="${room.room_type}" data-room-type-id="${room.room_type_id}" data-discounted-price="${room.discounted_price}">Select</button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              `;
+            });
+
+            $('#response').html(`
+              <h3 class="text-center">Available Rooms</h3>
+              <div class="row">${roomHtml}</div>
+            `);
+
+            // Add event listener for room selection
+            $('.selectRoom').click(function (e) {
+              e.preventDefault(); // Prevent the default action of the button (no page reload)
+
+              const roomType = $(this).data('room-type');
+              const roomTypeId = $(this).data('room-type-id');  // Capture room type ID
+              const discountedPrice = $(this).data('discounted-price');
+              const checkIn = $('#check_in').val();
+              const checkOut = $('#check_out').val();
+              const numGuest = $('#numGuest').val();
+
+              // Fill hidden form inputs with the selected data
+              $('#hiddenCheckIn').val(checkIn);
+              $('#hiddenCheckOut').val(checkOut);
+              $('#hiddenNumGuest').val(numGuest);
+              $('#hiddenTotalPrice').val(discountedPrice);
+              $('#hiddenRoomTypeId').val(roomTypeId);  // Set room type ID
+
+              // Submit the hidden form (POST method)
+              $('#selectRoomForm').submit();
+            });
+          } else {
+            $('#response').html('<div class="alert alert-warning">No rooms available for your selected dates and guest count.</div>');
           }
+        },
+        error: function (xhr, status, error) {
+          $('#response').html(`
+            <div class="alert alert-danger">Error: ${xhr.responseText}</div>
+          `);
+        }
       });
+    });
   });
-  </script>
+</script>
+
 {% endblock %}

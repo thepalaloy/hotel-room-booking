@@ -1,10 +1,10 @@
 from app import db
 from flask_login import UserMixin
 from sqlalchemy_serializer import SerializerMixin
-from sqlalchemy import func, or_
+from sqlalchemy import func, or_, and_
+from datetime import datetime
 
-
-
+# Room Model
 class Room(db.Model, SerializerMixin):
     __tablename__ = 'rooms'
     id = db.Column(db.Integer, primary_key=True)
@@ -14,16 +14,16 @@ class Room(db.Model, SerializerMixin):
     check_out_date = db.Column(db.Date)
     is_available = db.Column(db.Boolean, default=True)
 
-    def __init__(self, room_number, room_type_id, check_in_date, check_out_date):
+    def __init__(self, room_number, room_type_id, check_in_date=None, check_out_date=None):
         self.room_number = room_number
         self.room_type_id = room_type_id
         self.check_in_date = check_in_date
         self.check_out_date = check_out_date
-        
+
     @classmethod
     def get_rooms_status(cls):
         return {room.room_number: room.is_available for room in cls.query.all()}
-    
+
     @classmethod
     def update_availability(cls, session, room_id, new_availability):
         room = session.query(cls).filter_by(id=room_id).first()
@@ -33,29 +33,35 @@ class Room(db.Model, SerializerMixin):
             return True
         else:
             return False
-    
+
     @classmethod
-    def available_rooms_by_dates(cls, check_in_date, check_out_date):
+    def get_available_rooms(cls, check_in_date, check_out_date):
         available_rooms = db.session.query(
             cls.room_type_id,
             func.count(cls.id).label('count')
         ).filter(
-            or_(
-                cls.check_in_date > check_out_date,
-                cls.check_out_date < check_in_date
+            and_(
+                cls.is_available == True,
+                or_(
+                    cls.check_in_date >= check_out_date,
+                    cls.check_out_date <= check_in_date
+                )
             )
-        ).group_by(
-            cls.room_type_id
-        ).all()
-        
-        room_type_counts = {}
+        ).group_by(cls.room_type_id).all()
+
+        room_types = {}
         for room_type_id, count in available_rooms:
             room_type = RoomType.query.get(room_type_id)
-            room_type_counts[room_type.name] = count
-        
-        return room_type_counts
+            room_types[room_type.name] = {
+                'room_type_id': room_type_id,
+                'available_count': count,
+                'price': room_type.default_room_price,
+                'discounted_price': room_type.default_room_price * (1 - room_type.discount_percentage / 100)
+            }
+        return room_types
 
 
+# RoomType Model
 class RoomType(db.Model, SerializerMixin):
     __tablename__ = 'room_types'
     id = db.Column(db.Integer, primary_key=True)
@@ -69,7 +75,7 @@ class RoomType(db.Model, SerializerMixin):
         self.default_room_price = default_room_price
         self.discount_percentage = discount_percentage
         self.desc = desc
-    
+
     def to_dict(self):
         return {
             'id': self.id,
@@ -77,9 +83,9 @@ class RoomType(db.Model, SerializerMixin):
             'default_room_price': self.default_room_price,
             'discount_percentage': self.discount_percentage,
             'desc': self.desc,
-            'reduced_price' : self.default_room_price*(1-(self.discount_percentage/100))
+            'reduced_price': self.default_room_price * (1 - (self.discount_percentage / 100))
         }
-        
+
     @classmethod
     def update_discount(cls, id, new_discount_percentage):
         room = cls.query.get(id)
@@ -89,27 +95,29 @@ class RoomType(db.Model, SerializerMixin):
             return True
         else:
             return False
-        
+
     @classmethod
     def get_all_room_types(cls):
         room_types = cls.query.all()
-        room_types_data = {room_type : room_type.to_dict() for room_type in room_types}
+        room_types_data = {room_type: room_type.to_dict() for room_type in room_types}
         return room_types_data
 
 
+# BookedRoomList Model
 class BookedRoomList(db.Model, SerializerMixin):
     __tablename__ = 'booked_room_list'
     id = db.Column(db.Integer, primary_key=True)
     booking_id = db.Column(db.Integer, db.ForeignKey('bookings.id'))
     room_id = db.Column(db.Integer, db.ForeignKey('rooms.id'))
     quantity = db.Column(db.Integer)
- 
+
     def __init__(self, booking_id, room_id, quantity):
         self.booking_id = booking_id
         self.room_id = room_id
         self.quantity = quantity
 
 
+# Booking Model
 class Booking(db.Model, SerializerMixin):
     __tablename__ = 'bookings'
     id = db.Column(db.Integer, primary_key=True)
@@ -117,21 +125,21 @@ class Booking(db.Model, SerializerMixin):
     check_in_date = db.Column(db.DateTime)
     check_out_date = db.Column(db.DateTime)
     num_guest = db.Column(db.Integer)
-    total_booking_price = db.Column(db.Integer)
-    
+    total_booking_price = db.Column(db.Float)
+
     def __init__(self, guest_id, check_in_date, check_out_date, num_guest, total_booking_price):
         self.guest_id = guest_id
         self.check_in_date = check_in_date
         self.check_out_date = check_out_date
         self.num_guest = num_guest
         self.total_booking_price = total_booking_price
-        
 
     @classmethod
     def get_guest_by_booking_number(cls, booking_number):
         return cls.query.filter_by(id=booking_number).first()
 
 
+# HotelUser Model
 class HotelUser(db.Model, SerializerMixin, UserMixin):
     __tablename__ = 'hotel_users'
     id = db.Column(db.Integer, primary_key=True)
@@ -148,7 +156,7 @@ class HotelUser(db.Model, SerializerMixin, UserMixin):
     city = db.Column(db.String(30))
     country = db.Column(db.String(30))
     role = db.Column(db.String(30))
-    
+
     def __init__(self, firstname, lastname, sex, dob, phoneNo, email, password, citizenID, address, postcode, city, country, role):
         self.firstname = firstname
         self.lastname = lastname
@@ -163,7 +171,7 @@ class HotelUser(db.Model, SerializerMixin, UserMixin):
         self.city = city
         self.country = country
         self.role = role
-    
+
     def get_role(self):
         return self.role
 

@@ -8,6 +8,7 @@ import stripe
 
 
 app = Flask(__name__, static_folder='static')
+app.secret_key = 'a_really_random_string_that_is_hard_to_guess'
 app.url_map.strict_slashes = False
 
 app.jinja_options = app.jinja_options.copy()

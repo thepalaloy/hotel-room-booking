@@ -2,8 +2,9 @@ import json
 import secrets
 import string
 import stripe
+import time
 from flask import (jsonify, render_template,
-                  request, url_for, flash, redirect, abort)
+                  request, url_for, flash, redirect, abort, session)
 
 from werkzeug.security import generate_password_hash, check_password_hash
 from werkzeug.urls import url_parse
@@ -163,8 +164,6 @@ def facebook_auth():
     return redirect("/")
 
 
-
-
 @app.route('/signin' , methods=('GET', 'POST'))
 def signin():
     form = forms.SigninForm()
@@ -198,8 +197,6 @@ def signin():
             if not next_page or url_parse(next_page).netloc != '':
                 next_page = url_for('index')
             return redirect(next_page)
-        
-
     return render_template('signin.html', form=form)
 
 
@@ -306,108 +303,106 @@ def checkout():
 # ------------------------------------------- Admin------------------------------------------------
 # ------------------------------------------ Booking-----------------------------------------------
 
-
+# หน้าแรก
 @app.route('/')
 def index():
     return render_template("index.html")
 
-def calculate_total_price(formData_booking_AJAX, room_confirmed):
-    check_in_date = formData_booking_AJAX["check-in"]
-    check_out_date = formData_booking_AJAX["check-out"]
-    night_count = (check_out_date - check_in_date).days
-    
-    booking_details = {
-        "totalPrice" : 0.0,
-        "Dates" : check_in_date.toDateString()+" - "+ check_out_date.toDateString(),
-        "Reservation" : ["Standard, 2 room(s)", "Deluxe, 1 room(s)"],
-        "night" : night_count
-    }
-    
-    room_types_data = RoomType.get_all_room_types()
-    
-    for order in room_confirmed:
-        booking_details['totalPrice'] += room_types_data[order]["reduced_price"]*night_count
-        booking_details['Reservation'].append("{0}, {1} room(s)".format(order, room_confirmed[order]))
-    
-    return booking_details
 
-
-@app.route('/booking', methods=['GET','POST'])
+# หน้า Booking
+@app.route('/booking', methods=['GET', 'POST'])
 def booking():
-    room_types_list = RoomType.get_all_room_types()
+    room_types_list = RoomType.get_all_room_types()  # Get all room types for initial display (if needed)
     return render_template('booking.html', room_types_list=room_types_list)
 
-
-
-@app.route("/booking/available_rooms", methods=['GET','POST'])
+# กรองห้องว่าง
+@app.route("/booking/available_rooms", methods=['POST'])
 def handle_form1_filter():
-    
     form_data = request.form
-    check_in = form_data["check_in"]
-    check_out = form_data["check_out"]
-    a = Room.available_rooms_by_dates(check_in, check_out)
-    print("available rooms: ", a)
-    return jsonify(a)
+    check_in = datetime.strptime(form_data["check_in"], "%Y-%m-%d")
+    check_out = datetime.strptime(form_data["check_out"], "%Y-%m-%d")
+    num_guest = int(form_data["numGuest"])
+    num_nights = (check_out - check_in).days
+
+    # Get available rooms based on check-in and check-out dates
+    available_rooms = Room.get_available_rooms(check_in, check_out)
+
+    # Prepare a response with room type details (price, discount, description, etc.)
+    room_data = []
+    for room_type_name, room_info in available_rooms.items():
+        # Get the room type object from the database
+        room_type = RoomType.query.filter_by(name=room_type_name).first()
+        
+        # Determine image based on room type
+        image = room_type_name.replace(' ', '-') + '.jpg'
+        
+        room_data.append({
+            'room_type_id': room_type.id,
+            'room_type': room_type_name,
+            'available_count': room_info['available_count'],
+            'price': room_info['price'] * num_nights ,
+            'discounted_price': room_info['discounted_price'] * num_nights ,
+            'image': image,
+            'description': room_type.desc
+        })
+    
+    room_data.sort(key=lambda x: x['discounted_price'])
+
+    return jsonify({'rooms': room_data})
 
 
-@app.route('/booking/total')
+# หน้ารวมราคาการจอง
+@app.route('/booking/total', methods=['GET', 'POST'])
 @login_required
 def bookTotal():
-    # room_confirmed = {}
-    # formData_booking_AJAX = {}
-    # params = request.args
-    # for key in params:
-    #     if key.startswith('key1'):
-    #         room_confirmed[key] = params[key]
-    #     elif key.startswith('key2'):
-    #         formData_booking_AJAX[key] = params[key]
-    
-    # booking_details = calculate_total_price(formData_booking_AJAX, room_confirmed)
-    booking_details = []
-    return render_template('bookTotal.html', booking_details=booking_details)
+    if request.method == 'POST':
+        check_in = request.form['check_in']
+        check_out = request.form['check_out']
+        num_guest = request.form['num_guest']
+        total_price = request.form['total_price']
+        room_type_id = request.form['room_type_id']  # Retrieve room type ID
+
+        # You can retrieve more room details from the database using room_type_id if necessary
+        room_type = RoomType.query.filter_by(id=room_type_id).first()  # Fetch room type from database using ID
+
+        if not room_type:
+            flash('Room type not found, please try again', 'danger')
+            return redirect(url_for('booking'))  # Redirect to booking page if room type is not found
+
+        # Return the rendered page with booking details
+        return render_template(
+            'bookTotal.html', 
+            room_type=room_type, 
+            total_price=total_price, 
+            check_in=check_in, 
+            check_out=check_out, 
+            num_guest=num_guest
+        )
+
+    # If GET request, just render the page without any booking details
+    return render_template('bookTotal.html')
 
 
-def newBooking(booking_id, room_id, quantity): 
-    new_booking = BookedRoomList(booking_id=booking_id, room_id=room_id, quantity=quantity)
-    db.session.add(new_booking)
-    db.session.commit()
+def generate_booking_id():
+    # Use the current timestamp as part of the booking ID (in seconds)
+    return str(int(time.time()))
 
 
-products = {
-        'standard': {
-            'name': '1 Standard room(s), 2 Deluxe room(s)',
-            'price': 40000,
-        }
-        # 'suite': {
-        #     'name': 'suite',
-        #     'price': 2000,
-        # },
-        # 'deluxe': {
-        #     'name': 'deluxe',
-        #     'price': 3000,
-        # }
-}
-
-
-@app.route('/products')
-@login_required
-def buy_product():
-    return render_template('products.html', products=products)
-
-
-@app.route('/order/<product_id>', methods=['POST'])
-def order(product_id):
-    if product_id not in products:
-        abort(404)
+# สร้างคำสั่งซื้อ
+@app.route('/order/<booking_id>', methods=['POST'])
+def order(booking_id):
+    # if booking_id not in products:
+    #     abort(404)
+        
+    room_type = RoomType.query.filter_by(id=booking_id).first()
+    total_price = request.form['total_price']
 
     checkout_session = stripe.checkout.Session.create(
         line_items=[
             {
                 'price_data': {
-                    'product_data': {
-                        'name': products[product_id]['name'],
-                    },
-                    'unit_amount': products[product_id]['price'],
+                    'product_data': {'name': room_type.name},
+                    'unit_amount': total_price + "00",
                     'currency': 'thb',
                 },
                 'quantity': 1,
@@ -418,19 +413,67 @@ def order(product_id):
         success_url=request.host_url + 'order/success',
         cancel_url=request.host_url + 'order/cancel',
     )
+
     return redirect(checkout_session.url)
 
 
-@app.route('/order/success')
+@app.route('/order/success', methods=['POST'])
 @login_required
 def success():
-    return render_template('success.html')
+    # Retrieve the selected rooms from session
+    selected_rooms = session.get('selected_rooms', [])
+    if selected_rooms:
+        booking_id = generate_booking_id()  # Generate a new booking ID
+
+        # Store the booking details in the database
+        booking = Booking(
+            user_id=current_user.id,
+            check_in_date=request.form['check_in'],
+            check_out_date=request.form['check_out'],
+            num_guest=request.form['num_guest'],
+            total_booking_price=request.form['total_price']  # Make sure total price is passed correctly
+        )
+        db.session.add(booking)
+        db.session.commit()
+
+        # Store booked rooms in the BookedRoomList table
+        for room_id, quantity in selected_rooms:
+            new_booking_room = BookedRoomList(
+                booking_id=booking.id,
+                room_id=room_id,
+                quantity=quantity
+            )
+            db.session.add(new_booking_room)
+
+        db.session.commit()
+
+        # Clear the session after booking
+        session.pop('selected_rooms', None)
+
+        return render_template('success.html')
+
+    return redirect(url_for('bookTotal'))  # Redirect if no rooms were selected
 
 
+# หน้าหลังยกเลิกการชำระเงิน
 @app.route('/order/cancel')
 @login_required
 def cancel():
     return render_template('cancel.html')
+
+
+# สินค้า (สำหรับการสั่งซื้อ)
+products = {
+    'standard': {
+        'name': '1 Standard room(s), 2 Deluxe room(s)',
+        'price': 40000,
+    }
+}
+
+@app.route('/products')
+@login_required
+def buy_product():
+    return render_template('products.html', products=products)
 
 
 # ------------------------------------------ Booking-----------------------------------------------
